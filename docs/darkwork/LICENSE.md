@@ -4,7 +4,7 @@
 **Application:** Dark Work Labs
 **Version:** 1.0.32
 
-**Copyright (c) 2025–2026 Dark Work, LLC & darkworkllc@gmail.com**
+**Copyright (c) 2025–2026 Dark Work, LLC & support@darkwork.io**
 
 ## Educational use and limitation of responsibility
 
@@ -12,13 +12,13 @@ This software is provided for educational purposes, learning, experimentation, a
 
 ## Ownership and license
 
-Dark Work Labs is proprietary software owned and controlled by Dark Works, LLC and darkworkllc@gmail.com. All rights are reserved. No license to use, copy, modify, distribute, sublicense, reverse engineer, or create derivative works is granted except under a separate written agreement.
+Dark Work Labs is proprietary software owned and controlled by Dark Works, LLC and support@darkwork.io All rights are reserved. No license to use, copy, modify, distribute, sublicense, reverse engineer, or create derivative works is granted except under a separate written agreement.
 
 Third-party components remain subject to their respective licenses.
 
 ## Commercial licensing
 
-For licensing inquiries, contact **darkworkllc@gmail.com**. Any commercial license, fees, terms, and distribution rights are governed by a separate written agreement.
+For licensing inquiries, contact **support@darkwork.io**. Any commercial license, fees, terms, and distribution rights are governed by a separate written agreement.
 
 ## Warranty disclaimer
 
@@ -34,6 +34,6 @@ Any rights granted by a separate written license terminate if its terms are viol
 
 ## Contact
 
-Dark Work Labs — darkworkllc@gmail.com
+Dark Work Labs — support@darkwork.io
 
 **Last updated:** October 25, 2026

@@ -95,4 +95,4 @@ A soft, relaxing background track (`chess_loop.mp3`) loops quietly while Battle 
 
 ---
 
-© 2026 **Dark Work, LLC** & **darkworkllc@gmail.com**. Proprietary Software.
+© 2026 **Dark Work, LLC** & **support@darkwork.io**. Proprietary Software.

@@ -1,6 +1,6 @@
 Darkness BBS - Proprietary License
 
-Copyright (c) 2024 Dark Work, LLC and darkworkllc@gmail.com
+Copyright (c) 2024 Dark Work, LLC and support@darkwork.io
 
 All rights reserved.
 

@@ -2,7 +2,7 @@
 
 Dumb Phone is a powerful network security and privacy application for Android. It leverages the native VPN Service API to provide deep packet inspection and filtering, allowing you to transform your smartphone into a secure, focused device.
 
-**Package Name:** `com.dumbphone.dumbphone`
+**Package Name:** `com.phone.dumbphone`
 
 ## Key Features
 
@@ -31,9 +31,6 @@ Dumb Phone is a powerful network security and privacy application for Android. I
 *   **No Data Export**: Your network activity never leaves the device.
 *   **Clean Slate**: Automatic database wipe on initial installation ensures a secure and optimized state for the grouped protection model.
 *   **Transparent Code**: Security logic implemented in Kotlin and Dart.
-
-## Legal Disclaimer
-This software is provided for educational and entertainment purposes only, "as is" with no guarantees, no warranty of any kind, and no liability for anything. Contact darkworkllc@gmail.com for support.
 
 ## Development
 Use the provided `Makefile` for common tasks:
@@ -85,5 +82,8 @@ make android
 make bundle
 ```
 
+## Contributing
+This is a confidential project. All contributions should follow the project's coding standards and maintain the privacy-first architecture.
+
 ## License
-Proprietary — Copyright (c) 2026 Dark Work, LLC. All rights reserved. See [LICENSE](LICENSE) for the full terms.
+Proprietary — Copyright (c) 2026 Dark Work Factory. All rights reserved. See [LICENSE](LICENSE) for the full terms.

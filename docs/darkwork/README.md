@@ -75,4 +75,4 @@ Android declares internet, network-state, Wi-Fi-state, Bluetooth, location, noti
 
 ## Ownership
 
-Copyright © 2025–2026 Darkworks Lab and darkworkllc@gmail.com. Proprietary software; see [LICENSE.md](LICENSE.md).
+Copyright © 2025–2026 Darkworks Lab and support@darkwork.io Proprietary software; see [LICENSE.md](LICENSE.md).

@@ -33,5 +33,5 @@ A visceral, cartoon-style chess game built with **Flutter** and the **Flame engi
 
 **Proprietary License**
 
-© 2026 **Dark Work, LLC** & **darkworkllc@gmail.com**. All rights reserved.
+© 2026 **Dark Work, LLC** & **support@darkwork.io**. All rights reserved.
 Created and owned by **Dark Work, LLC**. Unauthorized copying, modification, or distribution of this software is strictly prohibited.

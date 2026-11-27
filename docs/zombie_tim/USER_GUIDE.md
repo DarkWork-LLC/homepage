@@ -140,7 +140,7 @@ Tim keeps an eye on the machine he's shambling around in:
 The same information is available from chat with **`system health`**, **`check updates`**, **`run diagnostics`**, and **`update system`**.
 
 ### 💀 Danger Zone
-- **Clear Brain**: Deletes **all conversations, learned words, and knowledge** — a true reset for Tim's memory. (This cannot be undone!)
+- **Clear Brain**: Deletes **all conversations, learned words, and knowledge** — a true factory reset for Tim's memory. (This cannot be undone!)
 
 ---
 
@@ -149,7 +149,7 @@ The same information is available from chat with **`system health`**, **`check u
 If Tim becomes too "braindead" or encounters an error:
 1.  Go to **Settings** -> **Danger Zone** -> **Clear Brain** to reset his memory (conversations, words, and knowledge).
 2.  Check the `README.md` for project information.
-3.  Contact the creators at `darkworkllc@gmail.com`.
+3.  Contact the creators at `support@darkwork.io`.
 
 ---
 

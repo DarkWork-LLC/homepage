@@ -4,7 +4,7 @@
 **Application:** Battle Chess Mobile
 **Version:** 1.0.0
 
-**Owner:** Dark Work, LLC & darkworkllc@gmail.com
+**Owner:** Dark Work, LLC & support@darkwork.io
 
 **Effective Date:** August 2026 (last reviewed September 2026)
 
@@ -119,7 +119,7 @@ We may update this privacy policy from time to time. Changes will be reflected i
 
 If you have questions about this privacy policy or the app:
 
-**Email**: darkworkllc@gmail.com
+**Email**: support@darkwork.io
 **Application**: Battle Chess
 **Package**: com.battlechess.battle_chess_mobile
 
@@ -128,4 +128,4 @@ If you have questions about this privacy policy or the app:
 **Last Updated:** September 2026
 **Version:** 1.0.0
 
-© 2026 Dark Work, LLC & darkworkllc@gmail.com. All rights reserved.
+© 2026 Dark Work, LLC & support@darkwork.io All rights reserved.

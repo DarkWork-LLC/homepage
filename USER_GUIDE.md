@@ -21,4 +21,4 @@ All applications and content on this site are provided for educational and enter
 
 ## Contact
 
-For support, contact darkworkllc@gmail.com.
+For support, contact support@darkwork.io

@@ -23,7 +23,13 @@ Built with **Flutter**, Zombie Tim runs seamlessly on Android, iOS, Web, Linux, 
 - **🔒 Security Monitoring**: Tim can perform security audits via chat commands - check your network connections, scan for suspicious activity, and monitor Bluetooth devices.
 - **🩺 Daily Summary**: Ask for a `daily summary` to get an at-a-glance view of your day, or `summarize` to see what Tim remembers of your conversations.
 
-> ⚠️ **Security:** `zombie-release.zip` contains a **private signing key**. Never commit it or post it publicly, and back it up somewhere safe — if that key is lost you can no longer publish updates to the same Play Store listing. All keystores (`*.jks`, `*.keystore`, `*.p12`, `*.pfx`, …), certificates and private keys (`*.pem`, `*.key`, `*.crt`, `*.cer`, `*.der`, …), Apple provisioning profiles, `key.properties` files and distributables (`*.apk`, `*.aab`, `*.ipa`) are ignored by `.gitignore`. If one is ever committed, treat it as compromised and rotate it.
+## 🚀 Getting Started
+
+1. **Installation**: Download the latest release for your platform.
+2. **First Run**: Tim will initialize his SQLite "Brain Database" on your device.
+3. **Usage**: Jump into the **Chat** screen and start by saying "Hello" or type `help` to see every command Tim knows. The Chat header reminds you that `help` is always available. The more you chat and teach him, the faster he learns.
+
+Refer to the [USER_GUIDE.md](./USER_GUIDE.md) for a full list of commands and interaction tips.
 
 ## 🔒 Security
 

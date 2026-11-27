@@ -4,17 +4,17 @@
 **Application:** Battle Chess  
 **Version:** 1.0.0
 
-**Copyright (c) 2026 Dark Work, LLC & darkworkllc@gmail.com**
+**Copyright (c) 2026 Dark Work, LLC & support@darkwork.io**
 
 ## 1. Ownership
 
-This software, Battle Chess, is the exclusive intellectual property of **Dark Work, LLC** and **darkworkllc@gmail.com**. All rights are reserved.
+This software, Battle Chess, is the exclusive intellectual property of **Dark Work, LLC** and **support@darkwork.io**. All rights are reserved.
 
 ## 2. License Grant
 
 **NO LICENSE GRANTED**
 
-This software is **NOT FREE** and is **NOT OPEN SOURCE**. Battle Chess is a proprietary, commercial software product owned and controlled exclusively by **Dark Work, LLC** and **darkworkllc@gmail.com**.
+This software is **NOT FREE** and is **NOT OPEN SOURCE**. Battle Chess is a proprietary, commercial software product owned and controlled exclusively by **Dark Work, LLC** and **support@darkwork.io**.
 
 **All Rights Reserved.** No permission is granted to use, copy, modify, distribute, or otherwise exploit this software without explicit written permission from Dark Work, LLC.
 
@@ -35,7 +35,7 @@ This software is **NOT FREE** and is **NOT OPEN SOURCE**. Battle Chess is a prop
 
 For commercial licensing inquiries, contact:
 **Dark Work, LLC**
-**Email:** darkworkllc@gmail.com
+**Email:** support@darkwork.io
 
 All commercial licenses are subject to separate written agreements and fees determined by Dark Work, LLC at its sole discretion.
 
@@ -45,7 +45,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## 6. Limitation of Liability
 
-In no event shall Dark Work, LLC or darkworkllc@gmail.com be liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including, but not limited to, procurement of substitute goods or services; loss of use, data, or profits; or business interruption) however caused and on any theory of liability, whether in contract, strict liability, or tort (including negligence or otherwise) arising in any way out of the use of this software, even if advised of the possibility of such damage.
+In no event shall Dark Work, LLC or support@darkwork.io be liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including, but not limited to, procurement of substitute goods or services; loss of use, data, or profits; or business interruption) however caused and on any theory of liability, whether in contract, strict liability, or tort (including negligence or otherwise) arising in any way out of the use of this software, even if advised of the possibility of such damage.
 
 ---
 
