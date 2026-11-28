@@ -1,4 +1,4 @@
-.PHONY: all build clean help kill lint run test
+.PHONY: all build clean deploy deploy-namecheap help kill lint namecheap run test
 
 # Configuration
 PORT ?= 5000
@@ -22,6 +22,19 @@ build: kill
 run:
 	python src/app.py --port $(PORT)
 
+deploy-namecheap:
+	@echo "Deploying application to Namecheap hosting..."
+	git pull
+	pip install -r requirements.txt
+	mkdir -p tmp
+	touch tmp/restart.txt
+	-touch passenger_wsgi.py
+	@echo "Deployment to Namecheap completed successfully."
+
+namecheap: deploy-namecheap
+
+deploy: deploy-namecheap
+
 kill:
 	@echo "Killing any running Flask application instances..."
 	-pkill -f "python src/app.py" 2>/dev/null || true
@@ -38,11 +51,12 @@ help:
 	@echo "Configuration:"
 	@echo "  PORT   - Port number for the application (default: 5000)"
 	@echo "           Usage: make run PORT=8080"
-	@echo "  all    - Run lint, test, build, and run in sequence"
-	@echo "  build  - Kill running instances and install dependencies"
-	@echo "  clean  - Kill running instances and remove .pyc files"
-	@echo "  help   - Show this help message"
-	@echo "  kill   - Kill any running Flask application instances"
-	@echo "  lint   - Install and run pylint on src/app.py"
-	@echo "  run    - Run the application on port $(PORT)"
-	@echo "  test   - Run unit tests"
+	@echo "  all              - Run lint, test, build, and run in sequence"
+	@echo "  build            - Kill running instances and install dependencies"
+	@echo "  clean            - Kill running instances and remove .pyc files"
+	@echo "  deploy-namecheap - Deploy application to Namecheap hosting via terminal (aliases: namecheap, deploy)"
+	@echo "  help             - Show this help message"
+	@echo "  kill             - Kill any running Flask application instances"
+	@echo "  lint             - Install and run pylint on src/app.py"
+	@echo "  run              - Run the application on port $(PORT)"
+	@echo "  test             - Run unit tests"
