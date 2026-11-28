@@ -7,28 +7,54 @@ PIP ?= $(PYTHON) -m pip
 
 all: lint test build run
 
+PYTHON_VERSION ?= $(shell python3 -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")' 2>/dev/null || echo "3.6")
+
 venv:
-	@echo "Creating and configuring virtual environment..."
-	@if [ ! -d ".venv" ] || [ ! -f ".venv/bin/python" ]; then \
-		$(PYTHON) -m venv .venv 2>/dev/null || virtualenv .venv 2>/dev/null || python3 -m venv .venv 2>/dev/null || true; \
-	fi
-	@APP_NAME="$$(basename "$$(pwd)")"; \
-	CUR_VENV="$$(pwd)/.venv"; \
-	for VENV_LINK in "$(HOME)/$$APP_NAME/.venv" "$(HOME)/public_html/$$APP_NAME/.venv" "$(HOME)/virtualenv/$$APP_NAME" "$(HOME)/virtualenv/public_html/$$APP_NAME"; do \
-		LINK_DIR="$$(dirname "$$VENV_LINK")"; \
-		mkdir -p "$$LINK_DIR" 2>/dev/null || true; \
-		if [ "$$VENV_LINK" != "$$CUR_VENV" ]; then \
-			rm -rf "$$VENV_LINK" 2>/dev/null || true; \
-			echo "Linking virtualenv at $$VENV_LINK -> $$CUR_VENV..."; \
-			ln -sfn "$$CUR_VENV" "$$VENV_LINK" 2>/dev/null || cp -r "$$CUR_VENV" "$$VENV_LINK" 2>/dev/null || true; \
+	@echo "Creating and configuring virtual environment for Python $(PYTHON_VERSION)..."
+	@PY_VER="$(PYTHON_VERSION)"; \
+	APP_NAME="$$($$BASENAME "$$PWD" 2>/dev/null || basename "$$PWD")"; \
+	HOME_APP="$(HOME)/homepage"; \
+	PUBLIC_APP="$(HOME)/public_html/homepage"; \
+	\
+	if [ "$$PWD" != "$$HOME_APP" ]; then \
+		mkdir -p "$$HOME_APP" 2>/dev/null || true; \
+		if [ ! -L "$$HOME_APP" ]; then \
+			rm -rf "$$HOME_APP" 2>/dev/null || true; \
+			ln -sfn "$$PWD" "$$HOME_APP" 2>/dev/null || true; \
 		fi; \
-	done
-	@if [ -f ".venv/bin/pip" ]; then \
-		.venv/bin/pip install -r requirements.txt 2>/dev/null || $(PIP) install --user -r requirements.txt 2>/dev/null || true; \
+	fi; \
+	\
+	mkdir -p "$$PUBLIC_APP/.venv" 2>/dev/null || true; \
+	\
+	if [ ! -d ".venv/$$PY_VER" ] || [ ! -f ".venv/$$PY_VER/bin/python" ]; then \
+		mkdir -p ".venv"; \
+		$(PYTHON) -m venv ".venv/$$PY_VER" 2>/dev/null || virtualenv ".venv/$$PY_VER" 2>/dev/null || python3 -m venv ".venv/$$PY_VER" 2>/dev/null || true; \
+	fi; \
+	\
+	if [ ! -d "$$PUBLIC_APP/.venv/$$PY_VER/bin" ] && [ ! -L "$$PUBLIC_APP/.venv/$$PY_VER" ]; then \
+		ln -sfn "$$PWD/.venv/$$PY_VER" "$$PUBLIC_APP/.venv/$$PY_VER" 2>/dev/null || cp -r ".venv/$$PY_VER" "$$PUBLIC_APP/.venv/$$PY_VER" 2>/dev/null || true; \
+	fi; \
+	\
+	if [ ! -d ".venv/bin" ] && [ -d ".venv/$$PY_VER/bin" ]; then \
+		ln -sfn "$$PY_VER/bin" ".venv/bin" 2>/dev/null || true; \
+	fi; \
+	\
+	VENV_PIP=""; \
+	if [ -f "$$PWD/.venv/$$PY_VER/bin/pip" ]; then \
+		VENV_PIP="$$PWD/.venv/$$PY_VER/bin/pip"; \
+	elif [ -f "$$PUBLIC_APP/.venv/$$PY_VER/bin/pip" ]; then \
+		VENV_PIP="$$PUBLIC_APP/.venv/$$PY_VER/bin/pip"; \
+	fi; \
+	\
+	if [ -n "$$VENV_PIP" ]; then \
+		echo "Installing requirements using $$VENV_PIP..."; \
+		"$$VENV_PIP" install -r requirements.txt 2>/dev/null || $$VENV_PIP install --user -r requirements.txt 2>/dev/null || true; \
 	else \
 		$(PIP) install --user -r requirements.txt --break-system-packages 2>/dev/null || $(PIP) install --user -r requirements.txt 2>/dev/null || true; \
 	fi
 	@echo "Virtual environment configuration complete."
+	@echo "Activation command:"
+	@echo "  source $(HOME)/public_html/homepage/.venv/$(PYTHON_VERSION)/bin/activate && cd $(HOME)/homepage"
 
 lint:
 	-$(PIP) install pylint --break-system-packages 2>/dev/null || $(PIP) install --user pylint 2>/dev/null || $(PIP) install pylint 2>/dev/null || true
