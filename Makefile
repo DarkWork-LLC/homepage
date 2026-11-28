@@ -60,12 +60,14 @@ deploy-namecheap: venv
 	@APP_NAME="$$(basename "$$(pwd)")"; \
 	HOME_APP_PATH="$(HOME)/$$APP_NAME"; \
 	PUBLIC_APP_PATH="$(HOME)/public_html/$$APP_NAME"; \
-	if [ "$$(pwd)" != "$$HOME_APP_PATH" ] && [ ! -d "$$HOME_APP_PATH" ]; then \
-		echo "Creating symlink $$HOME_APP_PATH -> $$(pwd)..."; \
-		ln -sfn "$$(pwd)" "$$HOME_APP_PATH" 2>/dev/null || true; \
+	if [ "$$(pwd)" != "$$HOME_APP_PATH" ]; then \
+		echo "Ensuring $$HOME_APP_PATH links to $$(pwd)..."; \
+		rm -f "$$HOME_APP_PATH" 2>/dev/null || true; \
+		ln -sfn "$$(pwd)" "$$HOME_APP_PATH" 2>/dev/null || mkdir -p "$$HOME_APP_PATH"; \
 	fi; \
-	if [ "$$(pwd)" != "$$PUBLIC_APP_PATH" ] && [ -d "$(HOME)/public_html" ] && [ ! -d "$$PUBLIC_APP_PATH" ]; then \
-		echo "Creating symlink $$PUBLIC_APP_PATH -> $$(pwd)..."; \
+	if [ "$$(pwd)" != "$$PUBLIC_APP_PATH" ] && [ -d "$(HOME)/public_html" ]; then \
+		echo "Ensuring $$PUBLIC_APP_PATH links to $$(pwd)..."; \
+		rm -f "$$PUBLIC_APP_PATH" 2>/dev/null || true; \
 		ln -sfn "$$(pwd)" "$$PUBLIC_APP_PATH" 2>/dev/null || true; \
 	fi
 	@if [ ! -f ".htaccess" ]; then \
