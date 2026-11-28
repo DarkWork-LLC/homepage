@@ -19,8 +19,11 @@ HOME = os.path.expanduser('~')
 APP_NAME = os.path.basename(ROOT_DIR)
 
 search_patterns = [
+    os.path.join(HOME, 'virtualenv', 'public_html', APP_NAME, '*', 'lib', 'python*', 'site-packages'),
+    os.path.join(HOME, 'virtualenv', 'public_html', APP_NAME, 'lib', 'python*', 'site-packages'),
     os.path.join(HOME, 'virtualenv', APP_NAME, '*', 'lib', 'python*', 'site-packages'),
     os.path.join(HOME, 'virtualenv', APP_NAME, 'lib', 'python*', 'site-packages'),
+    os.path.join(HOME, 'virtualenv', '*', '*', '*', 'lib', 'python*', 'site-packages'),
     os.path.join(HOME, 'virtualenv', '*', '*', 'lib', 'python*', 'site-packages'),
     os.path.join(HOME, '.local', 'lib', 'python*', 'site-packages'),
 ]

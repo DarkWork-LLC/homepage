@@ -13,23 +13,26 @@ venv:
 		$(PYTHON) -m venv .venv 2>/dev/null || virtualenv .venv 2>/dev/null || python3 -m venv .venv 2>/dev/null || true; \
 	fi
 	@APP_NAME="$$(basename "$$(pwd)")"; \
-	VENV_PATH="$(HOME)/virtualenv/$$APP_NAME"; \
-	if [ -d "$(HOME)/virtualenv" ] || [ -d "/home" ]; then \
-		mkdir -p "$(HOME)/virtualenv" 2>/dev/null || true; \
-		if [ ! -d "$$VENV_PATH" ]; then \
-			echo "Creating/linking Namecheap virtualenv at $$VENV_PATH..."; \
-			EXISTING_VENV=$$(find "$(HOME)/virtualenv" -mindepth 1 -maxdepth 2 -type d -name "3.*" 2>/dev/null | head -n 1); \
+	VENV_BASE="$(HOME)/virtualenv"; \
+	mkdir -p "$$VENV_BASE" "$$VENV_BASE/public_html" 2>/dev/null || true; \
+	EXISTING_VENV=$$(find "$$VENV_BASE" -mindepth 1 -maxdepth 3 -type d -name "3.*" 2>/dev/null | head -n 1); \
+	if [ -z "$$EXISTING_VENV" ] && [ -d ".venv" ]; then \
+		EXISTING_VENV="$$(pwd)/.venv"; \
+	fi; \
+	for VENV_TARGET in "$$VENV_BASE/$$APP_NAME" "$$VENV_BASE/public_html/$$APP_NAME"; do \
+		if [ ! -d "$$VENV_TARGET" ] && [ ! -L "$$VENV_TARGET" ]; then \
+			echo "Creating virtualenv link at $$VENV_TARGET..."; \
 			if [ -n "$$EXISTING_VENV" ]; then \
-				ln -sfn "$$EXISTING_VENV" "$$VENV_PATH" 2>/dev/null || true; \
-			elif [ -d ".venv" ]; then \
-				ln -sfn "$$(pwd)/.venv" "$$VENV_PATH" 2>/dev/null || true; \
+				ln -sfn "$$EXISTING_VENV" "$$VENV_TARGET" 2>/dev/null || mkdir -p "$$VENV_TARGET"; \
 			else \
-				$(PYTHON) -m venv "$$VENV_PATH" 2>/dev/null || virtualenv "$$VENV_PATH" 2>/dev/null || true; \
+				$(PYTHON) -m venv "$$VENV_TARGET" 2>/dev/null || virtualenv "$$VENV_TARGET" 2>/dev/null || mkdir -p "$$VENV_TARGET"; \
 			fi; \
 		fi; \
-	fi
+	done
 	@if [ -f ".venv/bin/pip" ]; then \
 		.venv/bin/pip install -r requirements.txt 2>/dev/null || $(PIP) install --user -r requirements.txt 2>/dev/null || true; \
+	elif [ -n "$$APP_NAME" ] && [ -f "$(HOME)/virtualenv/public_html/$$APP_NAME/bin/pip" ]; then \
+		"$(HOME)/virtualenv/public_html/$$APP_NAME/bin/pip" install -r requirements.txt 2>/dev/null || $(PIP) install --user -r requirements.txt 2>/dev/null || true; \
 	elif [ -n "$$APP_NAME" ] && [ -f "$(HOME)/virtualenv/$$APP_NAME/bin/pip" ]; then \
 		"$(HOME)/virtualenv/$$APP_NAME/bin/pip" install -r requirements.txt 2>/dev/null || $(PIP) install --user -r requirements.txt 2>/dev/null || true; \
 	else \
