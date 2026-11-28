@@ -2,6 +2,7 @@
 
 import sys
 import os
+import glob
 
 # Add root and src directory to Python path
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -12,5 +13,21 @@ if ROOT_DIR not in sys.path:
 
 if SRC_DIR not in sys.path:
     sys.path.insert(0, SRC_DIR)
+
+# Dynamically locate and add virtualenv site-packages to sys.path on Namecheap/cPanel
+HOME = os.path.expanduser('~')
+APP_NAME = os.path.basename(ROOT_DIR)
+
+search_patterns = [
+    os.path.join(HOME, 'virtualenv', APP_NAME, '*', 'lib', 'python*', 'site-packages'),
+    os.path.join(HOME, 'virtualenv', APP_NAME, 'lib', 'python*', 'site-packages'),
+    os.path.join(HOME, 'virtualenv', '*', '*', 'lib', 'python*', 'site-packages'),
+    os.path.join(HOME, '.local', 'lib', 'python*', 'site-packages'),
+]
+
+for pattern in search_patterns:
+    for site_packages in glob.glob(pattern):
+        if site_packages not in sys.path:
+            sys.path.insert(0, site_packages)
 
 from app import app as application

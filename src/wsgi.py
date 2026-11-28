@@ -5,8 +5,8 @@ import os
 
 # Try multiple possible project locations
 possible_paths = [
-    '/home/darkworkfactory/homepage/src',
-    '/home/darkworkfactory/src',
+    '/home/darkwork/homepage/src',
+    '/home/darkwork/src',
 ]
 
 for path in possible_paths:

@@ -1,4 +1,4 @@
-.PHONY: all build clean deploy deploy-namecheap help kill lint namecheap run test
+.PHONY: all build clean deploy deploy-namecheap help kill lint namecheap run test venv
 
 # Configuration
 PORT ?= 5000
@@ -6,6 +6,36 @@ PYTHON ?= python3
 PIP ?= $(PYTHON) -m pip
 
 all: lint test build run
+
+venv:
+	@echo "Creating and configuring virtual environment..."
+	@if [ ! -d ".venv" ]; then \
+		$(PYTHON) -m venv .venv 2>/dev/null || virtualenv .venv 2>/dev/null || python3 -m venv .venv 2>/dev/null || true; \
+	fi
+	@APP_NAME="$$(basename "$$(pwd)")"; \
+	VENV_PATH="$(HOME)/virtualenv/$$APP_NAME"; \
+	if [ -d "$(HOME)/virtualenv" ] || [ -d "/home" ]; then \
+		mkdir -p "$(HOME)/virtualenv" 2>/dev/null || true; \
+		if [ ! -d "$$VENV_PATH" ]; then \
+			echo "Creating/linking Namecheap virtualenv at $$VENV_PATH..."; \
+			EXISTING_VENV=$$(find "$(HOME)/virtualenv" -mindepth 1 -maxdepth 2 -type d -name "3.*" 2>/dev/null | head -n 1); \
+			if [ -n "$$EXISTING_VENV" ]; then \
+				ln -sfn "$$EXISTING_VENV" "$$VENV_PATH" 2>/dev/null || true; \
+			elif [ -d ".venv" ]; then \
+				ln -sfn "$$(pwd)/.venv" "$$VENV_PATH" 2>/dev/null || true; \
+			else \
+				$(PYTHON) -m venv "$$VENV_PATH" 2>/dev/null || virtualenv "$$VENV_PATH" 2>/dev/null || true; \
+			fi; \
+		fi; \
+	fi
+	@if [ -f ".venv/bin/pip" ]; then \
+		.venv/bin/pip install -r requirements.txt 2>/dev/null || $(PIP) install --user -r requirements.txt 2>/dev/null || true; \
+	elif [ -n "$$APP_NAME" ] && [ -f "$(HOME)/virtualenv/$$APP_NAME/bin/pip" ]; then \
+		"$(HOME)/virtualenv/$$APP_NAME/bin/pip" install -r requirements.txt 2>/dev/null || $(PIP) install --user -r requirements.txt 2>/dev/null || true; \
+	else \
+		$(PIP) install --user -r requirements.txt --break-system-packages 2>/dev/null || $(PIP) install --user -r requirements.txt 2>/dev/null || true; \
+	fi
+	@echo "Virtual environment configuration complete."
 
 lint:
 	-$(PIP) install pylint --break-system-packages 2>/dev/null || $(PIP) install --user pylint 2>/dev/null || $(PIP) install pylint 2>/dev/null || true
@@ -18,16 +48,15 @@ clean: kill
 	find . -type f -name '*.pyc' -delete
 	find . -type d -name '__pycache__' -delete
 
-build: kill
+build: kill venv
 	$(PIP) install -r requirements.txt --break-system-packages 2>/dev/null || $(PIP) install --user -r requirements.txt 2>/dev/null || $(PIP) install -r requirements.txt
 
 run:
 	$(PYTHON) src/app.py --port $(PORT)
 
-deploy-namecheap:
+deploy-namecheap: venv
 	@echo "Deploying application to Namecheap hosting..."
 	git pull
-	$(PIP) install -r requirements.txt --break-system-packages 2>/dev/null || $(PIP) install --user -r requirements.txt 2>/dev/null || $(PIP) install -r requirements.txt
 	mkdir -p tmp
 	touch tmp/restart.txt
 	-touch passenger_wsgi.py
@@ -63,3 +92,4 @@ help:
 	@echo "  lint             - Install and run pylint on src/app.py (skipped if unavailable)"
 	@echo "  run              - Run the application on port $(PORT)"
 	@echo "  test             - Run unit tests"
+	@echo "  venv             - Create virtual environment and install requirements"
