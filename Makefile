@@ -57,6 +57,17 @@ run:
 deploy-namecheap: venv
 	@echo "Deploying application to Namecheap hosting..."
 	git pull
+	@APP_NAME="$$(basename "$$(pwd)")"; \
+	HOME_APP_PATH="$(HOME)/$$APP_NAME"; \
+	PUBLIC_APP_PATH="$(HOME)/public_html/$$APP_NAME"; \
+	if [ "$$(pwd)" != "$$HOME_APP_PATH" ] && [ ! -d "$$HOME_APP_PATH" ]; then \
+		echo "Creating symlink $$HOME_APP_PATH -> $$(pwd)..."; \
+		ln -sfn "$$(pwd)" "$$HOME_APP_PATH" 2>/dev/null || true; \
+	fi; \
+	if [ "$$(pwd)" != "$$PUBLIC_APP_PATH" ] && [ -d "$(HOME)/public_html" ] && [ ! -d "$$PUBLIC_APP_PATH" ]; then \
+		echo "Creating symlink $$PUBLIC_APP_PATH -> $$(pwd)..."; \
+		ln -sfn "$$(pwd)" "$$PUBLIC_APP_PATH" 2>/dev/null || true; \
+	fi
 	@if [ ! -f ".htaccess" ]; then \
 		echo "Creating default .htaccess for CloudLinux Passenger..."; \
 		echo '# DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION BEGIN' > .htaccess; \
