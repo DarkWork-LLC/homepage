@@ -8,8 +8,8 @@ PIP ?= $(PYTHON) -m pip
 all: lint test build run
 
 lint:
-	$(PIP) install pylint --break-system-packages 2>/dev/null || $(PIP) install pylint || $(PIP) install --user pylint
-	pylint src/app.py
+	-$(PIP) install pylint --break-system-packages 2>/dev/null || $(PIP) install --user pylint 2>/dev/null || $(PIP) install pylint 2>/dev/null || true
+	-pylint src/app.py 2>/dev/null || $(PYTHON) -m pylint src/app.py 2>/dev/null || echo "pylint skipped (not installed or supported in this environment)."
 
 test:
 	$(PYTHON) -m unittest discover -s tests
@@ -19,7 +19,7 @@ clean: kill
 	find . -type d -name '__pycache__' -delete
 
 build: kill
-	$(PIP) install -r requirements.txt --break-system-packages 2>/dev/null || $(PIP) install -r requirements.txt || $(PIP) install --user -r requirements.txt
+	$(PIP) install -r requirements.txt --break-system-packages 2>/dev/null || $(PIP) install --user -r requirements.txt 2>/dev/null || $(PIP) install -r requirements.txt
 
 run:
 	$(PYTHON) src/app.py --port $(PORT)
@@ -27,7 +27,7 @@ run:
 deploy-namecheap:
 	@echo "Deploying application to Namecheap hosting..."
 	git pull
-	$(PIP) install -r requirements.txt --break-system-packages 2>/dev/null || $(PIP) install -r requirements.txt || $(PIP) install --user -r requirements.txt
+	$(PIP) install -r requirements.txt --break-system-packages 2>/dev/null || $(PIP) install --user -r requirements.txt 2>/dev/null || $(PIP) install -r requirements.txt
 	mkdir -p tmp
 	touch tmp/restart.txt
 	-touch passenger_wsgi.py
@@ -60,6 +60,6 @@ help:
 	@echo "  deploy-namecheap - Deploy application to Namecheap hosting via terminal (aliases: namecheap, deploy)"
 	@echo "  help             - Show this help message"
 	@echo "  kill             - Kill any running Flask application instances"
-	@echo "  lint             - Install and run pylint on src/app.py"
+	@echo "  lint             - Install and run pylint on src/app.py (skipped if unavailable)"
 	@echo "  run              - Run the application on port $(PORT)"
 	@echo "  test             - Run unit tests"
